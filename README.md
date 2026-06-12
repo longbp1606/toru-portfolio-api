@@ -4,7 +4,7 @@
 
 - Create and edit `.env` file base on `.env.example`
 - Run `npm install` to install dependencies
-- Run `npm run migration:generate` and `npm run migration:run` to generate and run database migration
+- Run `npm run db:generate` and `npm run db:migrate` to generate and run database migration
 - Run `npm run start:dev` to start in watch mode
 
 ## Project structure
@@ -21,31 +21,30 @@
 
 Inside `@db` module, we have the following files:
 
-- `datasource.ts`: the TypeORM datasource file, which is the connection driver that connect our code and database.
-- `database.module.ts`: NestJS module that import TypeORM root module with datasource config.
+- `datasource.ts`: creates the Drizzle client and PostgreSQL connection pool.
+- `database.module.ts`: NestJS module that exports the Drizzle database provider.
 
-Guide for creating entity (example: `Sample` entity):
+Guide for creating schema (example: `Sample` schema):
 
-1. Create your `sample.entity.ts` file inside the `entities` folder:
+1. Create your `sample.schema.ts` file inside the `schema` folder:
 
 ```ts
-@Entity()
-export class Sample {
+export const sampleTable = pgTable("sample", {
   // Your column definitions
-}
+})
 ```
 
-2. Export entity in `index.ts`:
+2. Export schema in `index.ts`:
 
 ```ts
-export * from './sample.entity'
+export * from './sample.schema'
 ```
 
 3. Re-run migration to apply change to database:
 
 ```shell
-npm run migration:generate
-npm run migration:run
+npm run db:generate
+npm run db:migrate
 ```
 
 ### `@modules`

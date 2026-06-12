@@ -2,14 +2,11 @@ import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
 import { Env, MyExceptionFilter } from "@utils";
 import helmet from "helmet";
-import { initializeTransactionalContext } from "typeorm-transactional";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { ValidationPipe } from "@nestjs/common";
 import { ApiValidationError } from "@errors";
 
 async function bootstrap() {
-	initializeTransactionalContext();
-
 	const app = await NestFactory.create(AppModule);
 	app.setGlobalPrefix("/api");
 	app.enableCors({ origin: "*" });

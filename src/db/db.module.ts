@@ -1,14 +1,26 @@
-import { Module } from "@nestjs/common";
-import { TypeOrmModule } from "@nestjs/typeorm";
-import { datasource } from "./datasource";
-import { addTransactionalDataSource } from "typeorm-transactional";
+import { Global, Module, OnApplicationShutdown } from "@nestjs/common";
+import { DbProviderTokens } from "./db.constants";
+import { db, pool } from "./datasource";
 
+class DbShutdownService implements OnApplicationShutdown {
+	async onApplicationShutdown() {
+		await pool.end();
+	}
+}
+
+@Global()
 @Module({
-	imports: [
-		TypeOrmModule.forRootAsync({
-			useFactory: () => datasource.options,
-			dataSourceFactory: async () => addTransactionalDataSource(datasource),
-		}),
+	providers: [
+		DbShutdownService,
+		{
+			provide: DbProviderTokens.Pool,
+			useValue: pool,
+		},
+		{
+			provide: DbProviderTokens.Database,
+			useValue: db,
+		},
 	],
+	exports: [DbProviderTokens.Pool, DbProviderTokens.Database],
 })
 export class DbModule {}

@@ -1,14 +1,14 @@
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
 import { Env } from "../utils";
-import { DataSource } from "typeorm";
+import * as schema from "./schema";
 
-// Edit this
-export const datasource = new DataSource({
-	type: "mysql",
+export const pool = new Pool({
 	host: Env.DB_HOST,
 	port: Env.DB_PORT,
 	database: Env.DB_NAME,
-	username: Env.DB_USER,
+	user: Env.DB_USER,
 	password: Env.DB_PASS,
-	entities: [__dirname + "/entities/*.entity{.ts,.js}"],
-	migrations: [__dirname + "/migrations/*{.ts,.js}"],
 });
+
+export const db = drizzle(pool, { schema });

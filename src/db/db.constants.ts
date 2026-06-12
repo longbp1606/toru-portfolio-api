@@ -2,6 +2,11 @@ export const TableNames = {
 	Sample: "sample",
 };
 
+export const DbProviderTokens = {
+	Pool: "PG_POOL",
+	Database: "DRIZZLE_DB",
+} as const;
+
 export const ColumnNames = {
 	Sample: {
 		id: "sample_id",
